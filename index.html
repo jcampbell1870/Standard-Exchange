@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <title>Standard Exchange — Paper Trading</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Standard Exchange home"><span class="brand-mark">S</span> Standard Exchange</a>
+    <span class="environment">PAPER TRADING ONLY</span>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <p class="eyebrow">A proposed multi-market exchange</p>
+      <h1>One place to explore<br>global markets.</h1>
+      <p class="hero-copy">A concept for penny stocks, foreign exchange, and commodities, designed with a focus on access and transparent fees.</p>
+      <div class="markets" aria-label="Markets in concept">
+        <span>01 &nbsp; Penny stocks</span><span>02 &nbsp; FX</span><span>03 &nbsp; Commodities</span>
+      </div>
+    </section>
+
+    <section class="workspace" aria-labelledby="ticket-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Interactive concept</p><h2 id="ticket-title">Trade ticket simulator</h2></div>
+        <span class="sim-badge"><span></span> Simulation</span>
+      </div>
+      <div class="notice" role="note"><strong>No real trading.</strong> This browser-only demo does not connect to a broker, exchange, bank, or payment service.</div>
+
+      <form id="trade-form" novalidate>
+        <div class="form-grid">
+          <label class="field">Market
+            <select id="market" name="market">
+              <option value="stocks">Penny stocks</option>
+              <option value="fx">Foreign exchange</option>
+              <option value="commodities">Commodities</option>
+            </select>
+          </label>
+          <label class="field">Symbol or pair
+            <input id="instrument" name="instrument" placeholder="e.g. XYZ (OTC) or EUR/USD" maxlength="24" required>
+          </label>
+          <label class="field">Hypothetical trade value <span class="unit">USD</span>
+            <input id="notional" name="notional" type="number" min="0.01" step="0.01" placeholder="1,000.00" required>
+          </label>
+          <div class="field fx-only" id="currency-fields">
+            <label for="currency">Low-value currency code</label>
+            <input id="currency" name="currency" placeholder="e.g. CUR" maxlength="8" autocomplete="off">
+          </div>
+          <label class="field fx-only" id="price-field">Currency value <span class="unit">USD per 1 unit</span>
+            <input id="unit-price" name="unitPrice" type="number" min="0.000001" step="any" placeholder="0.04">
+          </label>
+        </div>
+        <div class="fee-row"><span>Estimated fee</span><strong id="fee-preview">$5.00 USD</strong></div>
+        <p id="fee-help" class="help">Flat fee per simulated penny-stock trade.</p>
+        <div id="form-message" class="form-message" role="alert" aria-live="polite"></div>
+        <button id="simulate-button" type="submit">Simulate trade <span aria-hidden="true">→</span></button>
+      </form>
+
+      <section id="result" class="result" aria-live="polite" hidden>
+        <div><span class="result-label">SIMULATED FEE</span><strong id="result-fee"></strong></div>
+        <p id="result-detail"></p>
+      </section>
+    </section>
+
+    <section class="reserve-panel" aria-labelledby="reserve-title">
+      <div><p class="eyebrow">FX concept</p><h2 id="reserve-title">Currency intervention reserve</h2>
+        <p>For a simulated FX ticket with a selected currency valued below US$0.05 per unit, the simulator earmarks the 2% fee as a quantity of that currency.</p>
+        <p class="caution">This is an accounting illustration, not a market intervention. Earmarking or purchasing currency does not guarantee an increase in its exchange rate. Any real reserve, conversion, or intervention requires a lawful funding, custody, execution, disclosure, and risk framework.</p>
+      </div>
+      <div class="reserve-card"><span>SIMULATED RESERVE ALLOCATIONS</span><strong id="reserve-count">0</strong><small>currency units earmarked</small><ul id="reserve-list"><li>No allocations yet</li></ul></div>
+    </section>
+
+    <section class="roadmap-callout">
+      <span class="roadmap-icon" aria-hidden="true">!</span>
+      <div><strong>Not approved for launch</strong><p>Operating an exchange or dealing in securities, derivatives, FX, or commodities can require multiple registrations and safeguards. Legal and regulatory review in Alberta and El Salvador is outstanding.</p></div>
+      <a href="docs/compliance-roadmap.md">View compliance roadmap <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer><span>Standard Exchange</span><span>Concept prototype · No investment advice · No live market data</span></footer>
+</body>
+</html>
